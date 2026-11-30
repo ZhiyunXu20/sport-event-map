@@ -101,15 +101,15 @@ Each case runs on all six projects (TC-23 on touch devices only).
 
 Found by this suite on 2026-11-30 and fixed in the same change. Each fix is covered by the test that found it.
 
-| ID | Summary | Severity | Found by | Status |
-|---|---|---|---|---|
-| D-01 | Browser back leaves the page instead of going up one map level; the README promises back and forward work. Cause: `history.replaceState` on every navigation. | Medium | TC-06 | Fixed (use `pushState`), verified |
-| D-02 | Race count reads "1 races" for a single race. | Low | TC-12 | Fixed, verified |
-| D-03 | Summary shows "2025–2025" when all races are in one year. | Low | TC-01 | Fixed, verified |
-| D-04 | Footer source links are told apart from text by colour only (WCAG 1.4.1, axe `link-in-text-block`, serious). | Medium | TC-24 | Fixed (underline), verified |
-| D-05 | Search box has a placeholder but no accessible name. | Low | Manual review | Fixed (`aria-label`), verified |
+| ID | Summary | Severity | Found by | Status | Issue |
+|---|---|---|---|---|---|
+| D-01 | Browser back leaves the page instead of going up one map level; the README promises back and forward work. Cause: `history.replaceState` on every navigation. | Medium | TC-06 | Fixed (use `pushState`), verified | [#3](https://github.com/ZhiyunXu20/sport-event-map/issues/3) |
+| D-02 | Race count reads "1 races" for a single race. | Low | TC-12 | Fixed, verified | [#4](https://github.com/ZhiyunXu20/sport-event-map/issues/4) |
+| D-03 | Summary shows "2025–2025" when all races are in one year. | Low | TC-01 | Fixed, verified | [#5](https://github.com/ZhiyunXu20/sport-event-map/issues/5) |
+| D-04 | Footer source links are told apart from text by colour only (WCAG 1.4.1, axe `link-in-text-block`, serious). | Medium | TC-24 | Fixed (underline), verified | [#6](https://github.com/ZhiyunXu20/sport-event-map/issues/6) |
+| D-05 | Search box has a placeholder but no accessible name. | Low | Manual review | Fixed (`aria-label`), verified | [#7](https://github.com/ZhiyunXu20/sport-event-map/issues/7) |
 
-Steps to reproduce, expected and actual results for each are in the matching GitHub issue.
+Each issue gives steps to reproduce, expected and actual results, severity and cause. Lifecycle: found by a test → issue opened → fixed in the pull request that adds the test → verified by the test passing on all six projects → issue closed on merge.
 
 ## 11. Risks and next steps
 
