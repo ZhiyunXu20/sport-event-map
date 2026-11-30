@@ -107,6 +107,7 @@ html[data-theme="dark"] .race-map {
 .rm-hit:hover { stroke: var(--rm-accent); stroke-width: 1.2; }
 .rm-islabel { font-size: 10px; fill: var(--rm-muted); pointer-events: none; }
 .rm-src { color: var(--rm-muted); font-size: .78em; margin-top: 1.2em; }
+.rm-src a { text-decoration: underline; text-underline-offset: 2px; }
 .rm-chips-x { order: 3; flex-basis: 100%; align-items: center; }
 .rm-chips-x:empty { display: none; }
 html[data-theme="dark"] .race-map .rm-tiles { filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.9); }

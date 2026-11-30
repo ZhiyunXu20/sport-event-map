@@ -1,0 +1,19 @@
+{
+  "name": "sport-event-map",
+  "private": true,
+  "description": "End-to-end tests for Sport Event Map",
+  "scripts": {
+    "serve": "python3 -m http.server 4173",
+    "test:e2e": "playwright test",
+    "test:smoke": "playwright test --grep @smoke --project=chromium",
+    "test:live": "BASE_URL=https://zhiyunxu20.github.io/sport-event-map/ playwright test --grep @smoke --project=chromium",
+    "test:e2e:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "1.63.0",
+    "d3": "7.9.0",
+    "leaflet": "1.9.4",
+    "topojson-client": "3.1.0"
+  }
+}
