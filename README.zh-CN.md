@@ -44,6 +44,15 @@
 - **太小点不到的区域**会加上虚线圈和名字，缩放时保持屏幕大小不变。
 - **地图下方有地区列表**，列出当前层级能进入的所有区域和场数，小区域也一定点得到。
 
+## 测试
+
+端到端测试使用 [Playwright](https://playwright.dev/)，每次推送都会在 Chromium、Firefox、WebKit 三种浏览器以及 Pixel、iPhone、iPad 模拟设备上运行（[工作流](.github/workflows/e2e.yml)）。覆盖下钻、链接直达、浏览器前进后退、筛选、语言和主题、小屏布局，以及可访问性检查（axe-core，WCAG 2.1 AA）。测试计划、测试用例和缺陷记录见 [docs/test-plan.md](docs/test-plan.md)。
+
+```sh
+npm ci && npx playwright install --with-deps
+npm run test:e2e
+```
+
 ## 本地运行
 
 页面用 `fetch` 读取数据，需要通过 HTTP 打开：

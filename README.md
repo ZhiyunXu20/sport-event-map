@@ -44,6 +44,15 @@ Some details:
 - **Areas too small to click** get a dashed circle and a label that keep their screen size when you zoom.
 - **A place list under the map** shows every area you can open at the current level, with its race count, so small areas are always reachable.
 
+## Testing
+
+End-to-end tests use [Playwright](https://playwright.dev/) and run on Chromium, Firefox and WebKit, plus Pixel, iPhone and iPad emulation, on every push ([workflow](.github/workflows/e2e.yml)). They cover drill-down, deep links, browser history, filters, language and theme, layout on small screens, and accessibility (axe-core, WCAG 2.1 AA). The test plan, test cases and defect log are in [docs/test-plan.md](docs/test-plan.md).
+
+```sh
+npm ci && npx playwright install --with-deps
+npm run test:e2e
+```
+
 ## Run it locally
 
 The page loads its data with `fetch`, so serve the folder over HTTP:
