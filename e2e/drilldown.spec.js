@@ -58,12 +58,16 @@ test.describe('drill-down', () => {
     await expect(m.cards).toHaveCount(4);
   });
 
-  test('clicking a point on the street map opens the race popup', async ({ page }) => {
+  test('clicking or tapping a point on the street map opens the race popup', async ({ page, hasTouch }) => {
     await openMap(page, '#/EU/GB/GB-ENG');
     const m = map(page);
     await expect(m.markers).toHaveCount(4);
-    // Pick the marker whose tooltip is London; fall back to the first one.
-    await m.markers.first().click({ force: true });
+    // Bring the map into view first: on small phones the street map starts below the fold.
+    await m.street.scrollIntoViewIfNeeded();
+    const marker = m.markers.first();
+    // Use the gesture a real user would: a tap on touch devices, a click elsewhere.
+    if (hasTouch) await marker.tap();
+    else await marker.click();
     const popup = page.locator('.leaflet-popup .rm-pop');
     await expect(popup).toBeVisible();
     await expect(popup.locator('h3')).not.toBeEmpty();
