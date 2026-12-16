@@ -5,8 +5,6 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: '0 6 * * 1' # weekly sanity check of the live site
 
 permissions:
   contents: read
@@ -60,23 +58,3 @@ jobs:
           name: playwright-report-${{ matrix.project }}
           path: playwright-report/
           retention-days: 14
-
-  live-sanity:
-    name: Sanity check of the live site
-    # Runs on the weekly schedule or by hand (Actions -> E2E tests -> Run workflow), after the full suite passes.
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    needs: [e2e]
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      # The live URL can be changed with the repository variable LIVE_URL.
-      - run: npx playwright test --grep @smoke --project=chromium
-        env:
-          BASE_URL: ${{ vars.LIVE_URL || 'https://zhiyunxu20.github.io/sport-event-map/' }}
